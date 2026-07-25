@@ -24,6 +24,7 @@ class ReviewFactory extends Factory
             'updated_at'=>fake()->dateTimeBetween('created_at', 'now')
         ];
     }
+
     public function good ()
     {
         return $this->state(function (array $attributes){

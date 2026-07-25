@@ -17,33 +17,30 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+
+    // good reviews
+
+
         Book::factory(33)->create()->each(function ($book){
             $numReviews=random_int(5, 30);
 
-            Review::factory ()->count($numReviews)
-            ->good()
-            ->for($book)
-            ->create();
+            Review::factory ()->count($numReviews)->good()->for($book)->create();
         });
 
+        // average reviews
 
          Book::factory(33)->create()->each(function ($book){
             $numReviews=random_int(5, 30);
 
-            Review::factory ()->count($numReviews)
-            ->average()
-            ->for($book)
-            ->create();
+            Review::factory ()->count($numReviews)->average()->for($book)->create();
         });
 
+// bad reviews
 
          Book::factory(34)->create()->each(function ($book){
             $numReviews=random_int(5, 30);
 
-            Review::factory ()->count($numReviews)
-            ->bad()
-            ->for($book)
-            ->create();
+            Review::factory ()->count($numReviews)->bad()->for($book)->create();
         });
     }
 }
